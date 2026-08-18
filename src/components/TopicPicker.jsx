@@ -2,12 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 
 const MIN_CYCLES = 5;
 const MAX_CYCLES = 8;
+
 const ANIMATION_DURATION = 4; // seconds
-const ITEM_HEIGHT = 80; // pixels, matches the CSS height
+const ITEM_HEIGHT = 180; // pixels, matches the CSS height
+const CONTAINER_HEIGHT = 180; // pixels
+const CENTER_OFFSET = 0;
 
 export default function TopicPicker({ topics, isSpinning, triggerSpin, onSpinComplete }) {
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [translateY, setTranslateY] = useState(0);
+  const [translateY, setTranslateY] = useState(CENTER_OFFSET);
   const [transitionStyle, setTransitionStyle] = useState('none');
   
   // We keep track of the target so we can reset to it on animation end
@@ -40,9 +43,9 @@ export default function TopicPicker({ topics, isSpinning, triggerSpin, onSpinCom
     // Absolute Index = (Number of full cycles * Total topics) + The randomly selected target index.
     const absoluteTargetIndex = (cycles * topics.length) + newTarget;
 
-    // The translateY distance is simply the absolute index multiplied by the height of each item (80px).
-    // Moving the track UP by this exact negative pixel amount perfectly aligns the target item with the container.
-    const targetTranslateY = -(absoluteTargetIndex * ITEM_HEIGHT);
+    // The translateY distance shifts the track UP by the item height multiplied by its index.
+    // We then add CENTER_OFFSET (80px) to push the target item down into the exact middle of the 240px container.
+    const targetTranslateY = -(absoluteTargetIndex * ITEM_HEIGHT) + CENTER_OFFSET;
 
     // --- HOW THE FAST-TO-SLOW ANIMATION WORKS ---
     // The animation uses CSS transform (translateY) with a cubic-bezier timing function.
@@ -61,7 +64,7 @@ export default function TopicPicker({ topics, isSpinning, triggerSpin, onSpinCom
       
       // We snap the translateY back to the equivalent item in the very first cycle.
       // Because the first cycle and the last cycle look identical, the user sees no jump.
-      const resetTranslateY = -(targetIndexRef.current * ITEM_HEIGHT);
+      const resetTranslateY = -(targetIndexRef.current * ITEM_HEIGHT) + CENTER_OFFSET;
       setTranslateY(resetTranslateY);
       setCurrentIdx(targetIndexRef.current);
       
@@ -78,12 +81,11 @@ export default function TopicPicker({ topics, isSpinning, triggerSpin, onSpinCom
 
   return (
     // --- HOW THE FINAL TOPIC IS CENTERED ---
-    // The `.picker-container` has a fixed height of 80px and `overflow: hidden`.
-    // Each `.picker-item` inside the track also has an exact height of 80px.
-    // Because the translateY shifts the track by exact multiples of 80px, 
-    // the target item perfectly fills the 80px visible container space vertically.
+    // The `.picker-container` has a fixed height of 180px and `overflow: hidden`.
+    // Each `.picker-item` inside the track has an exact height of 180px.
+    // The mask softly fades the top and bottom 15%. Neighbors are naturally 180px away, 
+    // sitting completely outside this visible box.
     <div className="picker-container">
-      <div className="picker-overlay"></div>
       <div 
         className="picker-track"
         ref={trackRef}

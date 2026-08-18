@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import TopicPicker from './components/TopicPicker'
 import SpinButton from './components/SpinButton'
+import booksIcon from './assets/icon-books.png'
+import capIcon from './assets/icon-cap.png'
+import logoRect from './assets/logo-rect.png'
 
 const TOPICS = [
   "Describe your childhood",
@@ -52,9 +55,9 @@ function App() {
 
         {/* Top Rectangular Logo with Side Icons */}
         <div className="top-logo-container">
-          <img src="/icon-books.png" alt="Books" className="side-icon left-icon" />
-          <img src="/logo-rect.png" alt="FAST" className="top-logo" />
-          <img src="/icon-cap.png" alt="Cap" className="side-icon right-icon" />
+          <img src={booksIcon} alt="Books" className="side-icon left-icon" />
+          <img src={logoRect} alt="FAST" className="top-logo" />
+          <img src={capIcon} alt="Cap" className="side-icon right-icon" />
         </div>
 
         {/* Top Titles */}

@@ -75,8 +75,6 @@ function App() {
           <div className="divider">♡</div>
           
           <div className="button-container">
-            <div className="dashed-ring ring-1"></div>
-            <div className="dashed-ring ring-2"></div>
             <SpinButton 
               onClick={handleSpinClick} 
               disabled={isSpinning} 

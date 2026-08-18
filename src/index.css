@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --item-height: 220px;
+  --item-height: 320px;
   --font-size: 5.5rem;
   --primary-red: #f43f5e;
   --primary-red-light: #fb7185;
@@ -12,7 +12,7 @@
 
 @media (max-width: 768px) {
   :root {
-    --item-height: 150px;
+    --item-height: 240px;
     --font-size: 2.8rem;
   }
 }
@@ -297,15 +297,15 @@ body {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    black 10%,
-    black 90%,
+    black 5%,
+    black 95%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    black 10%,
-    black 90%,
+    black 5%,
+    black 95%,
     transparent 100%
   );
 }

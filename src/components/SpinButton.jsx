@@ -5,7 +5,7 @@ export default function SpinButton({ onClick, disabled }) {
       onClick={onClick}
       disabled={disabled}
     >
-      {disabled ? 'SPINNING...' : 'SPIN'}
+      {disabled ? 'SPINNING...' : 'SPIN →'}
     </button>
   )
 }

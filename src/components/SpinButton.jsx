@@ -1,11 +1,13 @@
 export default function SpinButton({ onClick, disabled }) {
   return (
     <button 
-      className="spin-button" 
+      className={`spin-button ${disabled ? 'disabled' : ''}`}
       onClick={onClick}
       disabled={disabled}
     >
-      {disabled ? 'SPINNING...' : 'SPIN →'}
+      <span className="sparkle">✦</span>
+      <span className="button-text">{disabled ? 'SPINNING...' : 'SPIN →'}</span>
+      <span className="sparkle">✦</span>
     </button>
   )
 }

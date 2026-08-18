@@ -50,20 +50,32 @@ function App() {
         <div className="dot dot-4"></div>
         <div className="dot dot-5"></div>
 
-        {/* Floating Dice Icon */}
-        <div className="dice-icon-wrapper">
-          <span className="dice">🎲</span>
+        {/* Top Rectangular Logo with Side Icons */}
+        <div className="top-logo-container">
+          <img src="/icon-books.png" alt="Books" className="side-icon left-icon" />
+          <img src="/logo-rect.png" alt="FAST" className="top-logo" />
+          <img src="/icon-cap.png" alt="Cap" className="side-icon right-icon" />
         </div>
 
         {/* Top Titles */}
         <div className="header-titles">
-          <h2>RANDOM AUDIT</h2>
-          <p>• TOPIC PICKER •</p>
+          <div className="random-audit-wrapper">
+            <h2 className="random-audit-text">RANDOM AUDIT</h2>
+          </div>
+          <div className="topic-picker-badge-wrapper">
+             <div className="topic-picker-badge">
+               TOPIC PICKER
+             </div>
+          </div>
         </div>
 
         {/* Inner White Card */}
         <div className="card-inner">
-          <div className="star-icon">✦</div>
+          <div className="divider">
+            <div className="divider-line"></div>
+            <span className="divider-star">✦</span>
+            <div className="divider-line"></div>
+          </div>
           
           <TopicPicker 
             topics={TOPICS} 
@@ -72,7 +84,13 @@ function App() {
             onSpinComplete={handleSpinComplete}
           />
           
-          <div className="divider">♡</div>
+          <div className="divider bottom-divider">
+            <div className="divider-line"></div>
+            <span className="divider-star location-pin">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </span>
+            <div className="divider-line"></div>
+          </div>
           
           <div className="button-container">
             <SpinButton 
@@ -88,7 +106,9 @@ function App() {
             <path d="M15 35 Q 25 25 10 20 T 15 5" />
             <path d="M10 10 L 15 5 L 20 10" />
           </svg>
-          <p>Tap SPIN to discover<br/>your next topic</p>
+          <p className="footer-text">
+            <span className="dot">•</span> Tap SPIN to discover<br/>your next topic <span className="dot">•</span>
+          </p>
         </div>
 
         {/* Footer */}
